@@ -1,0 +1,32 @@
+name: Bucket CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate Bucket Manifests
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Validate JSON manifests
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $files = Get-ChildItem -Path "bucket" -Filter "*.json"
+          if ($files.Count -eq 0) { throw "No manifest files found in bucket/." }
+          foreach ($f in $files) {
+              $m = Get-Content -Path $f.FullName -Raw | ConvertFrom-Json
+              if (-not $m.version) { throw "$($f.Name): missing version" }
+              if (-not $m.bin) { throw "$($f.Name): missing bin" }
+              if (-not $m.autoupdate) { throw "$($f.Name): missing autoupdate" }
+              Write-Host "Validated $($f.Name) (v$($m.version))"
+          }
