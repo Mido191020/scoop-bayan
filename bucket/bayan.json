@@ -1,0 +1,35 @@
+{
+    "version": "0.4.0",
+    "description": "Single-window ConPTY Arabic, Persian & Urdu RTL/BiDi terminal companion",
+    "homepage": "https://github.com/Mido191020/bayan",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Mido191020/bayan/releases/download/v0.4.0/bayan_v0.4.0_windows_amd64.zip",
+            "hash": "231fccd74a1880c7873fae2e01f3d9f5b70c1ddb8990abb2772a8dc2b3346f08",
+            "extract_dir": "bayan_v0.4.0_windows_amd64"
+        },
+        "arm64": {
+            "url": "https://github.com/Mido191020/bayan/releases/download/v0.4.0/bayan_v0.4.0_windows_arm64.zip",
+            "hash": "b82aa36aff158dffdd471e2eeba43d2b1107fa6c75febfa4e66b12f785251317",
+            "extract_dir": "bayan_v0.4.0_windows_arm64"
+        }
+    },
+    "bin": "bayan.exe",
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Mido191020/bayan/releases/download/v$version/bayan_v$version_windows_amd64.zip",
+                "extract_dir": "bayan_v$version_windows_amd64"
+            },
+            "arm64": {
+                "url": "https://github.com/Mido191020/bayan/releases/download/v$version/bayan_v$version_windows_arm64.zip",
+                "extract_dir": "bayan_v$version_windows_arm64"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/checksums.txt"
+        }
+    }
+}
